@@ -22,7 +22,7 @@ public class MiniProject {
 			}
 		}
 
-		return 0;
+		return -1;
 	}
 
 	public static int firstEvenNeighborsGreaterThan17(int[][] array) {
@@ -30,15 +30,15 @@ public class MiniProject {
 			for (int j = 0; j < array[i].length; j++) {
 				int value = array[i][j];
 
-				if (value % 2 == 0) {
-					if (j - 1 >= 0 && j + 1 < array[i].length) {
-						if (array[i][j - 1] + array[i][j + 1] > 17) return value;
-					}
-				}
+				if (value % 2 != 0) continue;
+				if (j - 1 < 0 && j >= array[i].length) continue;
+				if (array[i][j - 1] + array[i][j + 1] <= 17) continue;
+
+				return value;
 			}
 		}
 
-		return 0;
+		return -1;
 	}
 
 	public static int firstOddNeighborsAllDirectionsGreaterThan33(int[][] array) {
@@ -46,16 +46,15 @@ public class MiniProject {
 			for (int j = 0; j < array[i].length; j++) {
 				int value = array[i][j];
 
-				if (value % 2 == 0) {
-					if (j - 1 >= 0 && j + 1 < array[i].length) {
-						if (i - 1 >= 0 && i + 1 < array.length) {
-							if (array[i][j - 1] + array[i][j + 1] + array[i + 1][j] + array[i - 1][j] > 3) return value;
-						}
-					}
-				}
+				if (value % 2 != 0) continue;
+				if (j - 1 < 0 && j >= array[i].length) continue;
+				if (i - 1 < 0 && i >= array.length) continue;
+				if (array[i][j - 1] + array[i][j + 1] + array[i + 1][j] + array[i - 1][j] <= 33) continue;
+
+				return value;
 			}
 		}
 
-		return 0;
+		return -1;
 	}
 }
