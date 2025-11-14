@@ -14,4 +14,14 @@ public class MiniProject {
 
 		return array;
 	}
+
+	public static int firstEven2DArray(int[][] array) {
+		for (int i = 0; i < array.length; i++) {
+			for (int j = 0; j < array[i].length; j++) {
+				if (array[i][j] % 2 == 0) return array[i][j];
+			}
+		}
+
+		return 0;
+	}
 }
